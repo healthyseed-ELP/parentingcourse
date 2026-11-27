@@ -45,6 +45,14 @@
         #menu-toggle:checked ~ #mobile-menu {
             display: flex;
         }
+
+        /* 隱藏預設的 details 箭咀圖示 */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -73,11 +81,11 @@
         </div>
     </nav>
 
-    <header class="pt-28 pb-12 px-6 md:px-12 bg-gradient-to-b from-green-50/60 via-white to-[#F8FAFB]">
+    <header class="pt-28 pb-16 px-6 md:px-12 bg-gradient-to-b from-green-50/60 via-white to-[#F8FAFB]">
         <div class="max-w-7xl mx-auto flex flex-col items-center">
             
-            <!-- 上半部：標題 + 宣傳影片 -->
-            <div class="w-full flex flex-col lg:flex-row items-center gap-10 lg:gap-16 mb-12">
+            <!-- 標題 + 宣傳影片 -->
+            <div class="w-full flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
                 <div class="flex-1 text-center lg:text-left order-1 lg:order-1">
                     <h1 class="text-4xl md:text-6xl font-black text-gray-900 leading-tight mb-5 tracking-wide">
                         慈慧幼苗<br><span class="text-brand-green inline-block mt-1">家長學堂</span>
@@ -104,38 +112,6 @@
                 </div>
             </div>
 
-            <!-- 下半部（影片正下方）：海洋公園抽獎宣傳 Banner -->
-            <div class="w-full bg-gradient-to-r from-amber-50 via-orange-50/60 to-green-50 rounded-[32px] p-6 md:p-10 border-2 border-brand-orange/30 shadow-xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
-                
-                <!-- 左側文案與按鈕 -->
-                <div class="flex-1 text-center lg:text-left z-10">
-                    <div class="inline-flex items-center gap-2 bg-brand-orange text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3 shadow-sm">
-                        <i class="fas fa-gift"></i> 限時有獎活動 · 11月21日前截止
-                    </div>
-                    <h2 class="text-2xl md:text-3xl font-black text-gray-900 leading-tight mb-3">
-                        把握發展黃金期，<span class="text-brand-orange">啟發孩子無限可能！</span>
-                    </h2>
-                    <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
-                        即日起至 <b class="text-gray-900">11月21日</b>，每完成一個線上課程，即可獲得一次<span class="text-brand-green font-bold">海洋公園親子門票</span>抽獎機會！快啲報讀課程參加啦！
-                    </p>
-                    <div class="flex justify-center lg:justify-start">
-                        <a href="#courses" class="bg-brand-green text-white px-7 py-3 rounded-full font-bold hover:shadow-lg transition-all flex items-center gap-2 text-sm md:text-base">
-                            <i class="fas fa-graduation-cap"></i> 立即參與課程贏門票
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 右側海報圖片 -->
-                <div class="w-full lg:w-80 flex-shrink-0 z-10">
-                    <div class="rounded-2xl overflow-hidden shadow-md border-4 border-white transform hover:scale-[1.02] transition-transform duration-300">
-                        <img src="Ocean Park-Lucky draw.jpg.png" alt="海洋公園親子門票抽獎宣傳" class="w-full h-auto object-cover" onerror="this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=600'">
-                    </div>
-                </div>
-
-                <!-- 裝飾光暈 -->
-                <div class="absolute -bottom-10 -right-10 w-60 h-60 bg-orange-200/30 rounded-full blur-3xl pointer-events-none"></div>
-            </div>
-
         </div>
     </header>
 
@@ -159,16 +135,27 @@
                 <!-- 課程 1：語言發展課程（新課程） -->
                 <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col h-full border border-gray-100">
                     <div class="h-44 overflow-hidden relative">
-                        <img src="course5.png" alt="語言發展課程" class="w-full h-full object-cover" onerror="this.src='https://s.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=600'">
+                        <img src="course5.png" alt="語言發展課程" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=600'">
                         <span class="absolute top-3 right-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full shadow">新課程</span>
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
                         <div class="mb-3">
                             <span class="text-xs font-bold px-3 py-1 bg-blue-50 text-blue-500 rounded-full">適合 0-6 歲家長</span>
                         </div>
-                        <h3 class="text-lg font-bold mb-3 text-gray-900 h-12 flex items-center">
+                        <h3 class="text-lg font-bold mb-2 text-gray-900 h-12 flex items-center">
                             語言發展課程
                         </h3>
+                        <!-- 課程資訊：時長與導師資歷 -->
+                        <div class="space-y-1.5 mb-4 text-xs text-gray-500 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <div class="flex items-center gap-2">
+                                <i class="far fa-clock text-brand-orange w-3.5 text-center"></i>
+                                <span>共 8 堂 · 每節約 8 分鐘</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-user-md text-brand-green w-3.5 text-center"></i>
+                                <span>課程顧問：言語治療師</span>
+                            </div>
+                        </div>
                         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">解鎖孩子的語言天賦，掌握啟發幼兒表達與溝通的關鍵。</p>
                         <a href="https://healthyseed.org/courses/%E8%AA%9E%E8%A8%80%E7%99%BC%E5%B1%95%E8%AA%B2%E7%A8%8B" target="_blank" rel="noopener noreferrer" class="block w-full py-3 bg-brand-green text-white font-bold rounded-xl hover:opacity-90 transition text-center">參與課程</a>
                     </div>
@@ -177,13 +164,24 @@
                 <!-- 課程 2：幼兒啓蒙課程 -->
                 <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col h-full border border-gray-100">
                     <div class="h-44 overflow-hidden relative">
-                        <img src="course2.png" alt="幼兒啓蒙課程" class="w-full h-full object-cover" onerror="this.src='https://s.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=600'">
+                        <img src="course2.png" alt="幼兒啓蒙課程" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=600'">
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
                         <div class="mb-3">
                             <span class="text-xs font-bold px-3 py-1 bg-green-50 text-brand-green rounded-full">適合 2-3 歲家長</span>
                         </div>
-                        <h3 class="text-lg font-bold mb-3 text-gray-900 h-12 flex items-center">幼兒啓蒙課程</h3>
+                        <h3 class="text-lg font-bold mb-2 text-gray-900 h-12 flex items-center">幼兒啓蒙課程</h3>
+                        <!-- 課程資訊：時長與導師資歷 -->
+                        <div class="space-y-1.5 mb-4 text-xs text-gray-500 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <div class="flex items-center gap-2">
+                                <i class="far fa-clock text-brand-orange w-3.5 text-center"></i>
+                                <span>共 6 堂 · 每堂約 8 分鐘</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-chalkboard-teacher text-brand-green w-3.5 text-center"></i>
+                                <span>資深幼兒教育團隊主講</span>
+                            </div>
+                        </div>
                         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">深入了解幼兒早期認知發展，助孩子輕鬆銜接學前生活。</p>
                         <a href="https://bit.ly/44E5EyC" 
                            target="_blank" 
@@ -202,7 +200,18 @@
                         <div class="mb-3">
                             <span class="text-xs font-bold px-3 py-1 bg-blue-50 text-blue-500 rounded-full">適合 0-6 歲家長</span>
                         </div>
-                        <h3 class="text-lg font-bold mb-3 text-gray-900 h-12 flex items-center">正向育兒樂：家長管教課程</h3>
+                        <h3 class="text-lg font-bold mb-2 text-gray-900 h-12 flex items-center">正向育兒樂：家長管教課程</h3>
+                        <!-- 課程資訊：時長與導師資歷 -->
+                        <div class="space-y-1.5 mb-4 text-xs text-gray-500 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <div class="flex items-center gap-2">
+                                <i class="far fa-clock text-brand-orange w-3.5 text-center"></i>
+                                <span>共 18 堂 · 每堂約 3-10 分鐘</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-hands-helping text-brand-green w-3.5 text-center"></i>
+                                <span>資深註冊社工主講</span>
+                            </div>
+                        </div>
                         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">建立和諧親子關係，學習有效且正面的溝通管教技巧。</p>
                         <a href="https://healthyseed.org/courses/%E6%AD%A3%E5%90%91%E8%82%B2%E5%85%92%E6%A8%82%EF%BC%9A%E5%AE%B6%E9%95%B7%E7%AE%A1%E6%95%99%E8%AA%B2%E7%A8%8B" 
                            target="_blank" 
@@ -215,16 +224,27 @@
                 <!-- 課程 4：專注力發展（即將推出） -->
                 <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col h-full dashed-orange-border">
                     <div class="h-44 overflow-hidden relative">
-                        <img src="course4.png" alt="專注力發展" class="w-full h-full object-cover" onerror="this.src='https://s.unsplash.com/photo-1510172951991-856a654063f9?auto=format&fit=crop&q=80&w=600'">
+                        <img src="course4.png" alt="專注力發展" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1510172951991-856a654063f9?auto=format&fit=crop&q=80&w=600'">
                         <span class="absolute top-3 right-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full shadow">即將推出</span>
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
                         <div class="mb-3">
                             <span class="text-xs font-bold px-3 py-1 bg-blue-50 text-blue-500 rounded-full">適合 0-6 歲家長</span>
                         </div>
-                        <h3 class="text-lg font-bold mb-3 text-gray-900 h-12 flex items-center gap-2">
+                        <h3 class="text-lg font-bold mb-2 text-gray-900 h-12 flex items-center gap-2">
                             專注力發展 <span class="text-brand-orange text-base"><i class="fas fa-brain"></i></span>
                         </h3>
+                        <!-- 課程資訊：時長與導師資歷 -->
+                        <div class="space-y-1.5 mb-4 text-xs text-gray-500 bg-orange-50/40 p-3 rounded-xl border border-orange-100/60">
+                            <div class="flex items-center gap-2">
+                                <i class="far fa-clock text-brand-orange w-3.5 text-center"></i>
+                                <span>輕鬆短片教學 · 隨時重溫</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-user-check text-brand-orange w-3.5 text-center"></i>
+                                <span>跨專業育兒團隊主講</span>
+                            </div>
+                        </div>
                         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">提升孩子專注力，培養持久學習的習慣，探索專注的秘密。</p>
                         <a href="https://forms.gle/CzKMEpVzSxgHEe8p6" target="_blank" rel="noopener noreferrer" class="block w-full py-3 bg-brand-orange text-white font-bold rounded-xl hover:opacity-90 transition text-center">獲取開課通知</a>
                     </div>
@@ -304,6 +324,126 @@
                 </div>
             </div>
 
+        </div>
+    </section>
+
+    <!-- 常見問題 (FAQ) 區塊（精簡整合 6 題版） -->
+    <section id="faq" class="py-20 px-6 md:px-12 bg-[#F8FAFB]">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-between items-end mb-12 border-b pb-4">
+                <div>
+                    <h2 class="text-3xl font-black text-gray-900 relative pb-2">
+                        常見問題
+                        <span class="absolute bottom-0 left-0 w-12 h-1 bg-brand-orange rounded-full"></span>
+                    </h2>
+                </div>
+                <div class="text-gray-400 text-sm md:text-base font-medium">
+                    
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1：費用與登記流程 -->
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300" open>
+                    <summary class="flex justify-between items-center font-bold text-gray-900 p-6 cursor-pointer hover:bg-gray-50/80 transition-colors">
+                        <span class="flex items-center gap-3 text-base md:text-lg">
+                            <span class="w-7 h-7 rounded-full bg-green-100 text-brand-green flex items-center justify-center text-sm font-black flex-shrink-0">Q</span>
+                            課程是否完全免費？如何登記成為會員？
+                        </span>
+                        <span class="text-brand-green transition-transform duration-300 group-open:rotate-180 ml-4">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 pt-1 text-gray-600 text-sm md:text-base leading-relaxed border-t border-gray-50 ml-10">
+                        平台上的所有家長線上課程均為<strong>完全免費</strong>，不設任何隱藏收費。登記過程非常簡單，只需點擊網頁右上角的「立即登記/登入」，填寫基本聯絡資料（如電郵及密碼）即可完成開戶，隨即可以免費報讀所有課程。
+                    </div>
+                </details>
+
+                <!-- FAQ 2：適合對象（合併準父母、祖父母、專業同工） -->
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300">
+                    <summary class="flex justify-between items-center font-bold text-gray-900 p-6 cursor-pointer hover:bg-gray-50/80 transition-colors">
+                        <span class="flex items-center gap-3 text-base md:text-lg">
+                            <span class="w-7 h-7 rounded-full bg-green-100 text-brand-green flex items-center justify-center text-sm font-black flex-shrink-0">Q</span>
+                            準父母、祖父母（四大長老）或幼兒教育同工都適合報讀嗎？
+                        </span>
+                        <span class="text-brand-green transition-transform duration-300 group-open:rotate-180 ml-4">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 pt-1 text-gray-600 text-sm md:text-base leading-relaxed border-t border-gray-50 ml-10 space-y-2">
+                        <p><strong>非常歡迎！</strong>課程內容深入淺出，配以生活化例子示範，適合所有關心幼兒成長的人士：</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>準父母及新手爸媽：</strong>提早認識 0-6 歲發展里程碑及正面溝通技巧，湊仔更得心應手。</li>
+                            <li><strong>祖父母及照顧者：</strong>鼓勵與父母一同觀看，有助家庭成員建立一致的育兒理念，減少教養分歧。</li>
+                            <li><strong>幼稚園老師／社工／教育工作者：</strong>課程結合理論與實戰案例，適合作為日常家長工作的實用參考。</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- FAQ 3：觀看期限與裝置支援 -->
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300">
+                    <summary class="flex justify-between items-center font-bold text-gray-900 p-6 cursor-pointer hover:bg-gray-50/80 transition-colors">
+                        <span class="flex items-center gap-3 text-base md:text-lg">
+                            <span class="w-7 h-7 rounded-full bg-green-100 text-brand-green flex items-center justify-center text-sm font-black flex-shrink-0">Q</span>
+                            報讀後有觀看期限嗎？可以用手機或平板上堂嗎？
+                        </span>
+                        <span class="text-brand-green transition-transform duration-300 group-open:rotate-180 ml-4">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 pt-1 text-gray-600 text-sm md:text-base leading-relaxed border-t border-gray-50 ml-10">
+                        課程<strong>不設觀看期限</strong>，你可以按自己的節奏隨時分段學習並無限次重溫。平台亦全面支援智能手機、平板電腦及桌面電腦，無需額外下載應用程式，打開瀏覽器登入即可上堂。
+                    </div>
+                </details>
+
+                <!-- FAQ 4：電子證書 -->
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300">
+                    <summary class="flex justify-between items-center font-bold text-gray-900 p-6 cursor-pointer hover:bg-gray-50/80 transition-colors">
+                        <span class="flex items-center gap-3 text-base md:text-lg">
+                            <span class="w-7 h-7 rounded-full bg-green-100 text-brand-green flex items-center justify-center text-sm font-black flex-shrink-0">Q</span>
+                            完成課程後，會有電子證書嗎？
+                        </span>
+                        <span class="text-brand-green transition-transform duration-300 group-open:rotate-180 ml-4">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 pt-1 text-gray-600 text-sm md:text-base leading-relaxed border-t border-gray-50 ml-10">
+                        有的！當你完成指定課程的所有影片單元及簡單課後小測驗後，系統會自動發出<strong>電子修業證書</strong>，供你下載保存。
+                    </div>
+                </details>
+
+                <!-- FAQ 5：導師團隊 -->
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300">
+                    <summary class="flex justify-between items-center font-bold text-gray-900 p-6 cursor-pointer hover:bg-gray-50/80 transition-colors">
+                        <span class="flex items-center gap-3 text-base md:text-lg">
+                            <span class="w-7 h-7 rounded-full bg-green-100 text-brand-green flex items-center justify-center text-sm font-black flex-shrink-0">Q</span>
+                            課程內容是由誰設計及主講的？
+                        </span>
+                        <span class="text-brand-green transition-transform duration-300 group-open:rotate-180 ml-4">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 pt-1 text-gray-600 text-sm md:text-base leading-relaxed border-t border-gray-50 ml-10">
+                        所有課程均由「慈慧幼苗」的跨專業團隊精心編製，包括資深註冊社工、言語治療師、資深幼兒教育工作者等，確保提供科學實證且貼合香港家庭需要的育兒建議。
+                    </div>
+                </details>
+
+                <!-- FAQ 6：技術支援 -->
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300">
+                    <summary class="flex justify-between items-center font-bold text-gray-900 p-6 cursor-pointer hover:bg-gray-50/80 transition-colors">
+                        <span class="flex items-center gap-3 text-base md:text-lg">
+                            <span class="w-7 h-7 rounded-full bg-green-100 text-brand-green flex items-center justify-center text-sm font-black flex-shrink-0">Q</span>
+                            如果在登入或觀看影片時遇到技術問題，可以怎樣尋求協助？
+                        </span>
+                        <span class="text-brand-green transition-transform duration-300 group-open:rotate-180 ml-4">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 pt-1 text-gray-600 text-sm md:text-base leading-relaxed border-t border-gray-50 ml-10">
+                        如你在登記或上課期間遇到任何操作疑問，歡迎隨時透過 <strong>WhatsApp <a href="https://wa.me/85254021404" target="_blank" rel="noopener noreferrer" class="text-brand-green underline hover:opacity-80">5402 1404</a></strong> 或致電 <strong><a href="tel:21857106" class="text-brand-green underline hover:opacity-80">2185 7106</a></strong> 聯絡我們，團隊會盡快為您跟進協助。
+                    </div>
+                </details>
+            </div>
         </div>
     </section>
 
